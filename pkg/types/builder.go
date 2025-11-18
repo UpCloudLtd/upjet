@@ -408,7 +408,7 @@ func (r *resource) addParameterField(f *Field, field *types.Var) {
 	f.Comment.KubebuilderOptions.Required = ptr.To(requiredBySchema && !f.isInit())
 
 	// For removing omitempty tag from json tag, we are just checking if the field is required by the schema.
-	if requiredBySchema {
+	if requiredBySchema || f.Schema.Required {
 		// Required fields should not have omitempty tag in json tag.
 		r.paramTags = append(r.paramTags, fmt.Sprintf("%s %s", f.JSONTag.NoOmit(), f.TFTag))
 	} else {
